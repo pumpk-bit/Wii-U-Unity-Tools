@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en-US">
+  <head>
+    <meta charset="utf-8" />
+    <title>Page 13: Touch and scripts</title>
+    <link rel="stylesheet" href="css/manual.css" />
+    <link rel="stylesheet" href="css/touch.css" />
+    <script type="text/javascript" src="js/touch.js"></script>
+    <script type="text/javascript" src="js/touch-page.js"></script>
+  </head>
+  <body>
+    <div class="header">
+      <p>Touch</p>
+      <h1>Page 13: Touch and scripts</h1>
+    </div>
+    <div class="content">
+      <p>The parts of this page react to touch. They're made with scripts and CSS, which only a manual made of page files can have.</p>
+
+      <h2>A button</h2>
+      <div class="tap push" tabindex="0" id="tap">Touch me</div>
+      <p id="count">Not touched yet.</p>
+      <p>It looks pressed while a finger is on it: <code>js/touch.js</code> gives it the class <code>down</code> on <code>touchstart</code>, and takes it away on <code>touchend</code>. In a PC browser, the mouse does the same.</p>
+      <p><code>tabindex="0"</code> lets the D-pad select it. A then sends the Enter key (<code>keyCode</code> 13), so <code>Demo.button</code> runs the same function for a tap and for A. This button's script is in the page itself, which works in an <code>.html</code> page:</p>
+<pre><code>&lt;script&gt;
+Demo.button(tap, function () {
+    touches++;
+    count.textContent = "Touched " + touches + " times.";
+});
+&lt;/script&gt;</code></pre>
+
+      <h2>A switch</h2>
+      <ul class="switch" id="switch">
+        <li tabindex="0" class="on">Easy</li>
+        <li tabindex="0">Normal</li>
+        <li tabindex="0">Hard</li>
+      </ul>
+      <div class="panel on"><p>More lives, and more time.</p></div>
+      <div class="panel"><p>The game as it was made.</p></div>
+      <div class="panel"><p>One life, and less time.</p></div>
+      <p>All three panels are on the page, and the script shows one of them: the one with the class <code>on</code>.</p>
+
+      <h2>More</h2>
+      <div class="more push" tabindex="0" id="more">More ▼</div>
+      <div><p>This text was here all along, hidden by CSS until the script gave <b>More ▼</b> the class <code>open</code>.</p></div>
+<pre><code>.more + div { display: none; }
+.more.open { display: none; }
+.more.open + div { display: block; }</code></pre>
+
+      <h2>This console</h2>
+      <table class="facts">
+        <tr><td>Platform</td><td id="platform">–</td></tr>
+        <tr><td>Region</td><td id="region">–</td></tr>
+        <tr><td>Language</td><td id="language">–</td></tr>
+      </table>
+      <div class="online-block"><p>The console is online.</p></div>
+      <div class="offline-block"><p>The console is offline.</p></div>
+      <p>On a Wii U, each page has the object <code>wiiuEpub</code>, with <code>platform</code>, <code>region</code> and <code>language</code>. A PC browser doesn't have it, so check first. <code>navigator.onLine</code> says whether the console is online.</p>
+<pre><code>if (typeof wiiuEpub !== "undefined") region = wiiuEpub.region;</code></pre>
+      <p class="note">The console's browser is WebKit from 2012: write scripts without let, const, arrow functions or classList, and each CSS animation with -webkit- too.</p>
+      <script>
+        Demo.ready(function () {
+          var tap = document.getElementById("tap");
+          var count = document.getElementById("count");
+          var touches = 0;
+          Demo.button(tap, function () {
+            touches++;
+            count.textContent = "Touched " + touches + (touches === 1 ? " time." : " times.");
+          });
+        });
+      </script>
+    </div>
+    <div class="bar">
+      <a class="prev push" href="page_012.html">◀</a>
+      <a class="home push" href="index.html">Demo (HTML)</a>
+    </div>
+  </body>
+</html>

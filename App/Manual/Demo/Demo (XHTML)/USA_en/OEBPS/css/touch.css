@@ -1,0 +1,53 @@
+/*
+ * The touch page. The console's browser is WebKit from 2012: each animation and transform is written twice, with -webkit- first.
+ * The pressed look is the class "down", which js/touch.js adds while a finger or the mouse is on it.
+ */
+:focus { outline: 4px solid #E8A33A; outline-offset: 2px; }
+.bar a.down { background: rgba(0, 0, 0, 0.3); }
+.content .note { font-size: 19px; color: #6B6585; }
+pre {
+	margin: 0 0 14px; padding: 12px 16px;
+	border-radius: 10px; background: #2B2640; color: #E6E1FA;
+	font-family: monospace; font-size: 17px; line-height: 1.4; white-space: pre-wrap;
+}
+code { font-family: monospace; font-size: 20px; background: #E6E1FA; padding: 1px 5px; border-radius: 4px; }
+pre code { background: none; padding: 0; font-size: 17px; }
+@-webkit-keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+
+/* ---------- flashcards: boxes that show their back */
+.spots { position: relative; margin: 0 0 14px; font-size: 0; }
+.spot {
+	display: inline-block; width: 178px; height: 120px; line-height: 120px; margin: 0 12px 12px 0;
+	border: 3px solid #5B4BC4; border-radius: 14px; background: #FFFFFF; box-shadow: 0 5px 0 #3F318F;
+	color: #3F318F; font-size: 24px; font-weight: bold; text-align: center; text-decoration: none;
+}
+.spot.down { box-shadow: 0 1px 0 #3F318F; -webkit-transform: translate(0, 4px); transform: translate(0, 4px); }
+
+/* A popup is shown while the address ends in its id: tapping href="#back-a" shows id="back-a". */
+.popup { display: none; position: absolute; left: 0; top: 0; width: 100%; height: 100%; font-size: 26px; }
+.popup:target { display: block; -webkit-animation: fade-in 0.25s ease; animation: fade-in 0.25s ease; }
+.popup .shade { position: absolute; left: 0; top: 0; width: 100%; height: 100%; border-radius: 12px; background: rgba(20, 10, 40, 0.55); }
+.popup .window {
+	position: absolute; left: 120px; right: 120px; top: 6px;
+	padding: 18px 24px 16px; border-radius: 16px; background: #FFFFFF;
+	box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+.popup h3 { margin: 0 56px 8px 0; font-size: 26px; color: #5B4BC4; }
+.popup .close {
+	position: absolute; right: 14px; top: 12px; width: 46px; height: 46px; line-height: 44px;
+	border-radius: 23px; background: #5B4BC4; color: #FFFFFF;
+	font-size: 30px; text-align: center; text-decoration: none;
+}
+.popup .close.down { background: #3F318F; }
+
+/* ---------- tabs */
+.content ul.tabs { margin: 0; padding: 0; list-style: none; height: 56px; border-bottom: 4px solid #5B4BC4; }
+.tabs li {
+	float: left; height: 52px; line-height: 52px; margin: 4px 6px 0 0; padding: 0 22px;
+	border-radius: 12px 12px 0 0; background: #E6E1FA; color: #6B6585; font-size: 22px; font-weight: bold;
+}
+.tabs li.on { height: 56px; margin-top: 0; background: #5B4BC4; color: #FFFFFF; }
+.tabs li.down { background: #A99DE6; color: #FFFFFF; }
+.panel { display: none; padding: 12px 0 2px; }
+.panel.on { display: block; }

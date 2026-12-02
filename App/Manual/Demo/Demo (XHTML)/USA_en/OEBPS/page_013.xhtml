@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xml:lang="en-US" lang="en-US" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta charset="utf-8" />
+    <title>Page 13: Touch and scripts</title>
+    <link rel="stylesheet" href="css/manual.css" />
+    <link rel="stylesheet" href="css/touch.css" />
+    <script type="text/javascript" src="js/touch.js"></script>
+    <script type="text/javascript" src="js/tabs.js"></script>
+  </head>
+  <body>
+    <div class="header">
+      <p>Touch</p>
+      <h1>Page 13: Touch and scripts</h1>
+    </div>
+    <div class="content">
+      <p>The parts of this page react to touch. They're made with scripts and CSS, which only a manual made of page files can have.</p>
+
+      <h2>Flashcards</h2>
+      <p>Touch a card to see what's on the back.</p>
+      <div class="spots" id="cards">
+        <a class="spot push" href="#back-stick">Left Stick</a>
+        <a class="spot push" href="#back-a">A Button</a>
+        <a class="spot push" href="#back-b">B Button</a>
+        <a class="spot push" href="#back-plus">+ Button</a>
+        <div class="popup" id="back-stick"><a class="shade" href="#cards"></a><div class="window">
+          <h3>Left Stick</h3><p>Walk.</p>
+          <a class="close push" href="#cards">×</a></div></div>
+        <div class="popup" id="back-a"><a class="shade" href="#cards"></a><div class="window">
+          <h3>A Button</h3><p>Jump.</p>
+          <a class="close push" href="#cards">×</a></div></div>
+        <div class="popup" id="back-b"><a class="shade" href="#cards"></a><div class="window">
+          <h3>B Button</h3><p>Run.</p>
+          <a class="close push" href="#cards">×</a></div></div>
+        <div class="popup" id="back-plus"><a class="shade" href="#cards"></a><div class="window">
+          <h3>+ Button</h3><p>Pause.</p>
+          <a class="close push" href="#cards">×</a></div></div>
+      </div>
+      <p>This needs no script. Each card is a link to the id of its back, and a back is hidden until the address ends in its id, which is the CSS rule <code>:target</code>:</p>
+<pre><code>&lt;a class="spot" href="#back-a"&gt;A Button&lt;/a&gt;
+&lt;div class="popup" id="back-a"&gt; … &lt;a class="close" href="#cards"&gt;×&lt;/a&gt; &lt;/div&gt;
+
+.popup { display: none; }
+.popup:target { display: block; }</code></pre>
+      <p>The × links to <code>#cards</code>, so the back is no longer the target. The D-pad moves between the cards too, because they're links, and A turns one over.</p>
+
+      <h2>Tabs</h2>
+      <ul class="tabs" id="tabs">
+        <li tabindex="0" class="on">Wii U GamePad</li>
+        <li tabindex="0">Pro Controller</li>
+        <li tabindex="0">Wii Remote</li>
+      </ul>
+      <div class="panel on"><p>Left Stick: walk. A: jump. B: run.</p></div>
+      <div class="panel"><p>Left Stick: walk. B: jump. Y: run.</p></div>
+      <div class="panel"><p>D-pad: walk. 2: jump. 1: run.</p></div>
+      <p>The tabs are <code>&lt;li tabindex="0"&gt;</code>, so the D-pad can select them, and A sends the Enter key (<code>keyCode</code> 13). <code>Demo.button</code> in <code>js/touch.js</code> runs the same function for a tap and for A. The chosen tab is kept in <code>sessionStorage</code> while the manual is open.</p>
+<pre><code>Demo.button(tab, function () { show(index); });</code></pre>
+      <p class="note">The scripts are in <code>.js</code> files: a script inside an <code>.xhtml</code> page would have to be valid XML.</p>
+      <p class="note">The console's browser is WebKit from 2012: write scripts without let, const, arrow functions or classList, and each CSS animation with -webkit- too.</p>
+    </div>
+    <div class="bar">
+      <a class="prev push" href="page_012.xhtml">◀</a>
+      <a class="home push" href="index.xhtml">Demo (XHTML)</a>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xml:lang="en-US" lang="en-US" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta charset="utf-8" />
+    <title>Page 11: XHTML</title>
+    <link rel="stylesheet" href="css/manual.css" />
+  </head>
+  <body>
+    <div class="header">
+      <p>Your Own</p>
+      <h1>Page 11: XHTML</h1>
+    </div>
+    <div class="content">
+      <p>These pages are .xhtml files. The console reads them as XML, which is strict:</p>
+      <ul>
+        <li>Every tag is closed: &lt;br /&gt;, &lt;img … /&gt;.</li>
+        <li>&amp; and &lt; in text are written &amp;amp; and &amp;lt;.</li>
+        <li>Named characters such as &amp;nbsp; don't exist: write &amp;#160; instead.</li>
+        <li>An &lt;svg&gt; in a page needs xmlns="http://www.w3.org/2000/svg", or it isn't drawn.</li>
+      </ul>
+      <p>The console shows a page with a mistake as an empty page. “Manual ▾ &gt; Check the XHTML files” lists the mistakes.</p>
+      <p>Keep scripts in .js files: a script inside a page would have to be valid XML too. The other demo, Demo (HTML), has .html pages, which don't have these rules.</p>
+      <h2>A page of your own</h2>
+      <ul>
+        <li>Copy a page, and change it.</li>
+        <li>“Add files…” under the list adds it to content.opf, at the end of the order of pages.</li>
+        <li>Link to it from the first page, and from nav.xhtml.</li>
+      </ul>
+    </div>
+    <div class="bar">
+      <a class="prev" href="page_010.xhtml">◀</a>
+      <a class="home" href="index.xhtml">Demo (XHTML)</a>
+      <a class="next" href="page_012.xhtml">▶</a>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,124 @@
+@ Basics
+# Page 1: Start
+This is a demo of an XHTML manual written as text, like a Markdown (.md) file. The app turns the text into web pages, which the console opens in its browser.
+
+The first page, “Main Title”, is made from the titles of the pages. This is Page 1.
+
+## Try it
+- Tap the ▶ in the bar below to go to Page 2, or the title to go back to the first page.
+- Select a page on the left, and change its title or its text.
+- The preview changes with it, and it's saved as you type.
+- The tools under the list add, move and remove pages.
+# Page 2: Text
+Every line here is a line on the page. Long lines are broken where the screen ends.
+
+An empty line begins a new paragraph, as above.
+
+## This is a heading
+It begins with ## and a space, or select the line and press “Heading”.
+
+## Bullets
+- They begin with a - and a space.
+- Or select the lines and press “• Bullet”.
+
+A page can be longer than the screen. The player scrolls it.
+# Page 3: Buttons
+“Button ▾” puts a button's symbol in the text. It is written as its name in curly brackets.
+
+{LStick} Walk
+{A} Jump
+{B} Run
+{ZL} {ZR} Switch items
+{+} Pause
+
+Here they're drawn by the page, so they look the same everywhere.
+# Page 4: Pictures
+“Picture…” adds one. You can also drop it on the text, or paste it.
+
+- [img: pictures/MintWiiU800.png]
+
+[img: pictures/MintWiiU800.png]
+
+A number is the width:
+
+- [img: pictures/MintWiiU800.png 400]
+
+[img: pictures/MintWiiU800.png 400]
+
+PNGs can have transparent parts:
+
+- [img: pictures/U240.png 160]
+
+[img: pictures/U240.png 160]
+
+A big picture is made smaller to fit. This photo is 3840 × 2160:
+
+[img: pictures/ResTest.jpg]
+
+Page 5 shows a picture that fills the whole page.
+# Page 5: Full size
+[img: pictures/WiiUPurple854.png]
+# Page 6: Links
+The list of pages, the ◀ and ▶ below and the title between them link to the other pages.
+
+## Websites
+“Web link…” adds a button that opens a website in the console's browser:
+
+[link: http://example.com Open example.com]
+
+It is a line of its own:
+
+- [link: http://example.com Open example.com]
+
+Without words, the button shows the address:
+
+[link: http://example.com]
+
+- [link: http://example.com]
+
+Tap one in the preview: it only says what would open. Put the cursor in its line and press “Web link…” to change it.
+@ Sound and Motion
+# Page 7: Animation
+An animated GIF moves:
+
+[img: pictures/TestPattern.gif 480]
+
+It is added like any other picture. GIFs get big quickly, so keep them small and short.
+# Page 8: Videos
+“Video…” adds one. Tap it to play it, and tap it again to pause.
+
+[video: videos/1KhzVidTest.mp4 640]
+
+It is a line of its own, and the number is its width:
+
+- [video: videos/1KhzVidTest.mp4 640]
+
+The video file goes in the manual. An address on the internet works too. Videos in other formats are converted, which needs ffmpeg.
+# Page 9: Music
+This manual has music: it plays while the manual is open on the console. “Music…” above plays it here, and changes or removes it.
+
+It can be made from any sound file. Choose its start, length and volume, and the point it loops back to after the end.
+@ Your Own
+# Page 10: Colors
+“Manual ▾ > Look…” has the title of the first page, “Main Title”, and three colors.
+
+- Headings and bars: the web link buttons use it too.
+- Background: behind the text.
+- Text: the text itself.
+
+They're the same on all pages. A dark background works too, with light text.
+# Page 11: HTML
+When this isn't enough, “Manual ▾ > Turn this language into XHTML files…” makes web pages that you can change freely: HTML, CSS, scripts and fonts.
+
+They can't be turned back into these pages, so make a copy of the manual first: “More ▾ > Duplicate” in the list of manuals.
+
+Pages you already have can be imported: “Import…” in the list of manuals makes a new manual from .html or .epub files.
+# Page 12: Build
+“Put in build” makes the manual and saves it as meta\Manual.bfma. The one before is kept. Make a new image afterwards.
+
+## Before that
+- Remove the pages you don't need.
+- “Manual ▾” has the other languages. Each has its own pages; adding one copies these.
+- The title ID must be in the XHTML range, or the console shows error 150-1021. “Put in build” asks when it isn't.
+
+“Save as…” writes the file somewhere else instead.

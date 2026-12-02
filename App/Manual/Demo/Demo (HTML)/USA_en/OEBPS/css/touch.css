@@ -1,0 +1,57 @@
+/*
+ * The touch page. The console's browser is WebKit from 2012: each animation and transform is written twice, with -webkit- first.
+ * The pressed look is the class "down", which js/touch.js adds while a finger or the mouse is on it.
+ */
+:focus { outline: 4px solid #E8A33A; outline-offset: 2px; }
+.bar a.down { background: rgba(0, 0, 0, 0.3); }
+.content .note { font-size: 19px; color: #6B6585; }
+pre {
+	margin: 0 0 14px; padding: 12px 16px;
+	border-radius: 10px; background: #2B2640; color: #E6E1FA;
+	font-family: monospace; font-size: 17px; line-height: 1.4; white-space: pre-wrap;
+}
+code { font-family: monospace; font-size: 20px; background: #E6E1FA; padding: 1px 5px; border-radius: 4px; }
+pre code { background: none; padding: 0; font-size: 17px; }
+@-webkit-keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+
+/* ---------- a button with a pressed look */
+.tap {
+	display: inline-block; margin: 0 0 14px; padding: 10px 26px;
+	border-radius: 26px; background: #5B4BC4; box-shadow: 0 5px 0 #3F318F;
+	color: #FFFFFF; font-weight: bold;
+}
+.tap.down { box-shadow: 0 1px 0 #3F318F; -webkit-transform: translate(0, 4px); transform: translate(0, 4px); }
+
+/* ---------- a switch */
+.content ul.switch { margin: 0; padding: 0; list-style: none; font-size: 0; }
+.switch li {
+	display: inline-block; width: 150px; height: 54px; line-height: 48px; margin-right: -3px;
+	border: 3px solid #5B4BC4; background: #FFFFFF; color: #3F318F;
+	font-size: 22px; font-weight: bold; text-align: center;
+	-webkit-box-sizing: border-box; box-sizing: border-box;
+}
+.switch li:first-child { border-radius: 27px 0 0 27px; }
+.switch li:last-child { border-radius: 0 27px 27px 0; }
+.switch li.on { background: #5B4BC4; color: #FFFFFF; }
+.switch li.down { background: #E6E1FA; color: #3F318F; }
+.panel { display: none; margin: 14px 0; padding: 14px 18px 2px; border-radius: 12px; background: #FFFFFF; border: 3px solid #E6E1FA; }
+.panel.on { display: block; -webkit-animation: fade-in 0.3s ease; animation: fade-in 0.3s ease; }
+
+/* ---------- More opens the text after it, and goes away itself */
+.more {
+	display: inline-block; margin: 0 0 14px; padding: 4px 18px;
+	border-radius: 20px; background: #E6E1FA; color: #3F318F; font-size: 19px; font-weight: bold;
+}
+.more.down { background: #CFC7F3; }
+.more + div { display: none; }
+.more.open { display: none; }
+.more.open + div { display: block; -webkit-animation: fade-in 0.4s ease; animation: fade-in 0.4s ease; }
+
+/* ---------- this console */
+.facts { border-collapse: collapse; margin: 0 0 14px; }
+.facts td { padding: 6px 24px 6px 0; border-bottom: 2px solid #E6E1FA; }
+.facts td:first-child { color: #6B6585; }
+.online-block, .offline-block { display: none; margin: 0 0 14px; padding: 12px 16px; border-radius: 12px; }
+.online-block { background: #E3F5EA; }
+.offline-block { background: #FDE6E1; }

@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>WiiU-Unity-Tools</AssemblyName>
+    <RootNamespace>WiiUUnityTools</RootNamespace>
+    <Version>1.0.0</Version>
+    <Product>WiiU-Unity-Tools</Product>
+    <Copyright>Copyright (c) 2026 Golden</Copyright>
+    <RestoreConfigFile>$(MSBuildThisFileDirectory)NuGet.Config</RestoreConfigFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Manual\Buttons\*.svg" LogicalName="Buttons/%(Filename)%(Extension)" />
+    <EmbeddedResource Include="Manual\Demo\**\*" LogicalName="Demo/%(RecursiveDir)%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>

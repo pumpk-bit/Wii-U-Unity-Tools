@@ -1,0 +1,4 @@
+bgm.sqsa = bgm.sqsa
+pictures/TestPattern.gif = TestPattern.gif
+pictures/ResTest.jpg = ResTest.jpg
+videos/1KhzVidTest.mp4 = 1KhzVidTest.mp4

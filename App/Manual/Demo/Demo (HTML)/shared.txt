@@ -1,0 +1,3 @@
+bgm.sqsa = bgm.sqsa
+USA_en/OEBPS/img/TestPattern_480.gif = TestPattern.gif
+USA_en/OEBPS/video/1KhzVidTest.mp4 = 1KhzVidTest.mp4

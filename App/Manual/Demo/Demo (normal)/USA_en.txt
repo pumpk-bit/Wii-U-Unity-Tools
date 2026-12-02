@@ -1,0 +1,84 @@
+@ Main Title
+# Page 1: Start
+This is a demo of a normal e-manual.
+
+“Main Title” in the list on the left is a category, and Page 1 is one of its pages.
+
+## Try it
+- Select a page on the left.
+- Change its title or its text.
+- The preview changes with it, and it's saved as you type.
+- The tools under the list add, move and remove pages.
+
+The categories and page titles also make the list of contents that the console shows first.
+# Page 2: Text
+Every line here is a line on the page.
+Long lines are broken where the screen ends.
+
+An empty line makes a gap, as above.
+
+## This is a heading
+It begins with ## and a space, or select the line and press “Heading”.
+
+## Bullets
+- They begin with a - and a space.
+- Or select the lines and press “• Bullet”.
+- A long one goes on below its first word, not below the dot, as you can see here.
+
+## Length
+A page can be as long as this one, or longer: the player scrolls it. The line under the text says how long it is.
+
+The text is written like a Markdown (.md) file: ## for a heading, - for a bullet.
+# Page 3: Buttons
+“Button ▾” puts a button's symbol in the text. It is written as its name in curly brackets.
+
+## GamePad
+{LStick} Walk
+{A} Jump
+{B} Run
+{Pad} Look around
+{ZL} {ZR} Switch items
+{+} Pause
+
+## Wii Remote
+{RemoteA} Jump
+{RemoteB} Run
+{Remote1} {Remote2} Switch items
+
+The console has these symbols in its font. The preview draws similar ones.
+# Page 4: Pictures
+“Picture…” adds one. You can also drop it on the text, or paste it.
+
+- [img: pictures/MintWiiU800.png]
+
+[img: pictures/MintWiiU800.png]
+
+It is a line of its own. Without a number it has its own size, at most 640 pixels wide. A number is the width:
+
+- [img: pictures/MintWiiU800.png 320]
+
+[img: pictures/MintWiiU800.png 320]
+
+PNGs can have transparent parts:
+
+- [img: pictures/U240.png 160]
+
+[img: pictures/U240.png 160]
+
+A big picture is made smaller to fit. This photo is 3840 × 2160:
+
+[img: pictures/ResTest.jpg]
+
+An animated GIF doesn't move in a normal manual. It does in an XHTML manual.
+
+[img: pictures/TestPattern.gif 160]
+@ Second Title
+# Page 5: Build
+“Put in build” makes the manual and saves it as meta\Manual.bfma. The one before is kept. Make a new image afterwards.
+
+## Before that
+- Remove the pages you don't need.
+- “Manual ▾” has the other languages. Each has its own pages; adding one copies these.
+- The title ID must not be in the XHTML range, or the console may not open this manual. “Put in build” asks when it is.
+
+“Save as…” writes the file somewhere else instead.

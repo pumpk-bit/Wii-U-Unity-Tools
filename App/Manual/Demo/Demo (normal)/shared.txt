@@ -1,0 +1,2 @@
+pictures/TestPattern.gif = TestPattern.gif
+pictures/ResTest.jpg = ResTest.jpg

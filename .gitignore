@@ -1,0 +1,25 @@
+# Build output (release.ps1 writes to release/)
+bin/
+obj/
+/[Rr]elease/
+.vs/
+*.user
+
+# Nintendo files and keys never go in this repository.
+*.rpx
+*.rpl
+*.wud
+*.wux
+*.wua
+*.wumad
+*.app
+*.h3
+*.tik
+*.tmd
+*.cert
+title.tik
+title.tmd
+tik_sys.bin
+keys.txt
+otp.bin
+seeprom.bin

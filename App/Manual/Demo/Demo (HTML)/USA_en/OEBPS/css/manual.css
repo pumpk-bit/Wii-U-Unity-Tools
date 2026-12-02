@@ -1,0 +1,41 @@
+/* Pages are 854 px wide: the GamePad's screen. */
+html, body { margin: 0; padding: 0; background: #FBF9FF; }
+body { width: 854px; min-height: 480px; color: #2B2640; font-family: sans-serif; font-size: 24px; line-height: 1.45; }
+h1, h2, p, ul { margin: 0; padding: 0; }
+.header { padding: 14px 32px; background: #5B4BC4; color: #FFFFFF; }
+.header h1 { font-size: 34px; line-height: 1.2; }
+.header p { font-size: 18px; opacity: 0.8; }
+.content { padding: 20px 32px 28px; }
+.content h2 { margin: 18px 0 8px; color: #5B4BC4; font-size: 28px; line-height: 1.25; }
+.content h2:first-child { margin-top: 0; }
+.content p { margin: 0 0 14px; }
+.content ul { margin: 0 0 14px; padding-left: 32px; }
+.content ul.menu { padding: 0; list-style: none; }
+.menu li a { display: block; margin-bottom: 10px; padding: 12px 20px; border: 2px solid #5B4BC4; border-radius: 10px; color: #2B2640; text-decoration: none; }
+.picture { margin: 0 0 14px; text-align: center; }
+.picture img { max-width: 100%; }
+.link { margin: 0 0 14px; text-align: center; }
+.link a { display: inline-block; max-width: 100%; padding: 12px 28px; border-radius: 12px; background: #5B4BC4; color: #FFFFFF; text-decoration: none; word-wrap: break-word; -webkit-box-sizing: border-box; box-sizing: border-box; }
+.link a:active { opacity: 0.7; }
+.link img { width: 30px; height: 30px; margin-right: 14px; vertical-align: -6px; }
+.video { position: relative; display: inline-block; max-width: 100%; background: #000000; overflow: hidden; vertical-align: top; }
+.video img, .video video { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+.video .play { position: absolute; left: 50%; top: 50%; width: 84px; height: 84px; margin: -45px 0 0 -45px; border: 3px solid #FFFFFF; border-radius: 45px; background: rgba(0, 0, 0, 0.55); }
+.video .play:before { content: ""; position: absolute; left: 30px; top: 20px; border: solid transparent; border-width: 22px 0 22px 34px; border-left-color: #FFFFFF; }
+.video.playing .play, .video.playing img { display: none; }
+.video.failed .play:before { content: "✕"; left: 0; top: 0; width: 84px; border: 0; color: #FFFFFF; font-size: 48px; line-height: 84px; text-align: center; }
+.video .controls { position: absolute; left: 0; right: 0; bottom: 0; height: 48px; background: rgba(0, 0, 0, 0.6); }
+.controls .sign { position: absolute; left: 22px; top: 12px; width: 0; height: 24px; border: solid transparent; border-width: 12px 0 12px 20px; border-left-color: #FFFFFF; -webkit-box-sizing: border-box; box-sizing: border-box; }
+.controls .sign.pause { width: 20px; border: solid #FFFFFF; border-width: 0 7px; }
+.controls .line { position: absolute; left: 66px; right: 24px; top: 20px; height: 8px; border-radius: 4px; background: rgba(255, 255, 255, 0.35); overflow: hidden; }
+.controls .done { width: 0; height: 8px; background: #FFFFFF; }
+.whole { background: #000000; min-height: 416px; }
+.whole .picture { margin: 0; font-size: 0; }
+svg.button { width: 1.3em; height: 1.3em; margin: 0 1px; vertical-align: -0.3em; fill: currentColor; }
+span.button { display: inline-block; min-width: 24px; padding: 0 7px; border: 2px solid currentColor; border-radius: 18px; font-size: 18px; font-weight: bold; line-height: 24px; text-align: center; vertical-align: 2px; }
+.bar { position: relative; height: 64px; background: #5B4BC4; text-align: center; overflow: hidden; }
+.bar a { color: #FFFFFF; font-size: 22px; line-height: 64px; text-decoration: none; }
+.bar .prev, .bar .next { position: absolute; top: 0; width: 120px; height: 64px; background: rgba(0, 0, 0, 0.18); }
+.bar .prev { left: 0; }
+.bar .next { right: 0; }
+.bar .home { display: block; margin: 0 130px; height: 64px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }

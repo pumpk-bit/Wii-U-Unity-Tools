@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<package unique-identifier="BookId" version="3.0" xmlns="http://www.idpf.org/2007/opf">
+  <metadata xmlns:dc="http://purl.org/dc/elements/1.1/">
+    <dc:identifier id="BookId">urn:uuid:5f117a96-5281-4cdf-b0c6-313953831897</dc:identifier>
+    <dc:title>Demo (HTML)</dc:title>
+    <dc:language>en-US</dc:language>
+    <meta property="dcterms:modified">2026-12-02T16:03:15Z</meta>
+  </metadata>
+  <manifest>
+    <item id="item_000" href="css/manual.css" media-type="text/css" />
+    <item id="item_001" href="img/TestPattern_480.gif" media-type="image/gif" />
+    <item id="item_002" href="img/MintWiiU800_400.png" media-type="image/png" />
+    <item id="item_003" href="img/MintWiiU800_790.png" media-type="image/png" />
+    <item id="item_004" href="img/U240_160.png" media-type="image/png" />
+    <item id="item_005" href="img/WiiUPurple854_854.png" media-type="image/png" />
+    <item id="item_006" href="img/video_1KhzVidTest_640.jpg" media-type="image/jpeg" />
+    <item id="item_007" href="img/web.svg" media-type="image/svg+xml" />
+    <item id="item_008" href="index.html" media-type="text/html" />
+    <item id="item_009" href="js/video.js" media-type="text/javascript" />
+    <item id="item_010" href="nav.xhtml" media-type="application/xhtml+xml" properties="nav" />
+    <item id="item_011" href="page_001.html" media-type="text/html" />
+    <item id="item_012" href="page_002.html" media-type="text/html" />
+    <item id="item_013" href="page_003.html" media-type="text/html" properties="svg" />
+    <item id="item_014" href="page_004.html" media-type="text/html" />
+    <item id="item_015" href="page_005.html" media-type="text/html" />
+    <item id="item_016" href="page_006.html" media-type="text/html" />
+    <item id="item_017" href="page_007.html" media-type="text/html" />
+    <item id="item_018" href="page_008.html" media-type="text/html" properties="scripted" />
+    <item id="item_019" href="page_009.html" media-type="text/html" />
+    <item id="item_020" href="page_010.html" media-type="text/html" />
+    <item id="item_021" href="page_011.html" media-type="text/html" />
+    <item id="item_022" href="page_012.html" media-type="text/html" />
+    <item id="item_023" href="page_013.html" media-type="text/html" properties="scripted" />
+    <item id="item_024" href="video/1KhzVidTest.mp4" media-type="video/mp4" />
+    <item id="added_001" href="css/touch.css" media-type="text/css" />
+    <item id="added_002" href="js/touch-page.js" media-type="text/javascript" />
+    <item id="added_003" href="js/touch.js" media-type="text/javascript" />
+    <item id="added_004" href="img/ResTest_790.jpg" media-type="image/jpeg" />
+  </manifest>
+  <spine>
+    <itemref idref="item_008" />
+    <itemref idref="item_011" />
+    <itemref idref="item_012" />
+    <itemref idref="item_013" />
+    <itemref idref="item_014" />
+    <itemref idref="item_015" />
+    <itemref idref="item_016" />
+    <itemref idref="item_017" />
+    <itemref idref="item_018" />
+    <itemref idref="item_019" />
+    <itemref idref="item_020" />
+    <itemref idref="item_021" />
+    <itemref idref="item_022" />
+    <itemref idref="item_023" />
+  </spine>
+</package>
