@@ -1,0 +1,4 @@
+The Wii U plugins (.rpl) go in this folder. They aren't included, because they are built with the Cafe SDK.
+
+Build each plugin from its source in Unity/RPL with its build.ps1 (see Unity/RPL/README.md). The scripts copy the .rpl here, except SparkCapturePlugin's, which needs -InstallTo.
+The .meta files already here are for those .rpl files, so the scripts in Assets/WiiU find them once they're built.

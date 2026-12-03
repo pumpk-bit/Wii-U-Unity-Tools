@@ -3,7 +3,7 @@ using UnityEngine;
 // How to use SparkCapturePlugin (SparkCapture): capture one frame's GPU commands to the PC, to inspect in SPARK.
 //
 // What it needs (see RPL/SparkCapturePlugin/README.md):
-//   - a CAT-R with the patched gx2.rpl, and PCFS running (the capture is written to the PC over PCFS)
+//   - a devkit whose gx2.rpl accepts captures (a CAT-DEV does), and PCFS running (the capture is written to the PC over PCFS)
 //   - a Development build: only those link Unity's capture library
 //   - the folder <pcfs-root>\data\save\spark on the PC
 //

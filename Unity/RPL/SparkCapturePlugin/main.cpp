@@ -3,12 +3,12 @@
 #include <cafe/vpad.h>
 
 /*
-SparkCapturePlugin: SPARK frame capture for Unity titles on the CAT-R (development builds only).
+SparkCapturePlugin: SPARK frame capture for Unity titles on a devkit (development builds only).
 C# side: Assets/WiiU/Debug/SparkCapture.cs.
 
 Unity's release player libraries (the ones a Development build links) contain gx2spark and call GX2DebugCaptureInit at
-startup, so the capture library is already registered, provided gx2.rpl accepts it (on a CAT-R that
-needs a patched gx2.rpl: see README.md). All that's missing is something that asks for a capture. This plugin does that:
+startup, so the capture library is already registered, provided the console's gx2.rpl accepts it
+(see README.md). All that's missing is something that asks for a capture. This plugin does that:
 
 - The GamePad's TV button. Apps never see that button's bit: the system takes it and opens the TV Remote Menu.
   VPADGetTVMenuStatus(0) reports the menu, so its opening (0 -> 1) is the trigger. Press TV to capture, press TV again

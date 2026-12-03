@@ -7,14 +7,15 @@ using UnityEngine.SceneManagement;
 using WiiU = UnityEngine.WiiU;
 #endif
 
-// SPARK GPU frame captures from the CAT-R, via RPL/SparkCapturePlugin (README there).
+// SPARK GPU frame captures from a devkit, via RPL/SparkCapturePlugin (README there).
 //
 // Click the GamePad's left stick (L3): the next frame is captured to <pcfs-root>\data\save\spark\<scene>_NNN.4mp on the
 // PC. SparkCapture.Request() captures from code. The component creates itself in every Development build.
 //
-// Needs: a Development build (only those link Unity's gx2spark), the patched gx2.rpl, PCFS mounted on the console with
-// the PCFS server running on the PC, and the pcfs-root\data\save\spark folder. Whether the title runs from PCFS or is
-// installed doesn't matter. Expect the game to stall while the frame is written (tens to hundreds of MB).
+// Needs: a Development build (only those link Unity's gx2spark), a console whose gx2.rpl accepts captures (a CAT-DEV
+// does), PCFS mounted on the console with the PCFS server running on the PC, and the pcfs-root\data\save\spark folder.
+// Whether the title runs from PCFS or is installed doesn't matter. Expect the game to stall while the frame is written
+// (tens to hundreds of MB).
 public class SparkCapture : MonoBehaviour
 {
     public static int Count { get; private set; }

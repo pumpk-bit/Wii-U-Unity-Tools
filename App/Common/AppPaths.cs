@@ -147,14 +147,20 @@ internal static class AppPaths
     /// <summary>Edge or Chrome for the preview of XHTML manuals: the chosen one, or the one Windows knows.</summary>
     public static string? Browser => Now.Browser is { Length: > 0 } chosen ? File.Exists(chosen) ? chosen : null : InstalledBrowser();
 
-    public static string? InstalledBrowser()
+    public static string? InstalledBrowser() => InstalledBrowsers().FirstOrDefault();
+
+    /// <summary>Edge and Chrome, those that are installed, Edge first.</summary>
+    public static IEnumerable<string> InstalledBrowsers()
     {
         foreach (var name in new[] { "msedge.exe", "chrome.exe" })
             foreach (var root in new[] { Registry.CurrentUser, Registry.LocalMachine })
             {
                 using var key = root.OpenSubKey($@"SOFTWARE\Microsoft\Windows\CurrentVersion\App Paths\{name}");
-                if (key?.GetValue("") is string path && File.Exists(path.Trim('"'))) return path.Trim('"');
+                if (key?.GetValue("") is string path && File.Exists(path.Trim('"')))
+                {
+                    yield return path.Trim('"');
+                    break;
+                }
             }
-        return null;
     }
 }

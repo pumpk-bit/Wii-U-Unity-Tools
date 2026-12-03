@@ -83,6 +83,39 @@ internal sealed partial class BookView : Control
         })();
         """;
 
+    // The browser's own full screen forgets the size the preview gives it, and the page comes cut off: an element that
+    // asks for it, as the videos of Nintendo's manuals do, is laid over the whole page instead. It takes every tap, and the
+    // console leaves it with a button the PC hasn't: the preview is told, so that it can say how to leave it.
+    private const string FullBinding = "wiiuPreviewFull";
+    private const string FullScreen = $$"""
+        (() => {
+            let whole = null, before = null;
+            function tell() { try { window.{{FullBinding}}(whole || document.querySelector('.whole-screen') ? '1' : ''); } catch (e) { } }
+            function leave() {
+                if (!whole) return;
+                const was = whole;
+                whole = null;
+                if (before === null) was.removeAttribute('style');
+                else was.setAttribute('style', before);
+            }
+            function enter() {
+                leave();
+                whole = this;
+                before = this.getAttribute('style');
+                this.setAttribute('style', (before || '') + ';position:fixed!important;left:0!important;top:0!important;right:auto!important;bottom:auto!important;width:100vw!important;height:100vh!important;max-width:none!important;max-height:none!important;margin:0!important;z-index:2147483647!important;background:#000!important;object-fit:contain!important;transform:none!important;');
+                tell();
+                return Promise.resolve();
+            }
+            for (const name of ['requestFullscreen', 'webkitRequestFullscreen', 'webkitRequestFullScreen']) Element.prototype[name] = enter;
+            window.wiiuPreviewLeave = () => { leave(); tell(); };
+            // A video that ends may be taken out of the page.
+            setInterval(() => { if (whole && !whole.isConnected) { whole = null; tell(); } }, 300);
+            document.addEventListener('click', () => setTimeout(tell, 0), true);
+        })();
+        """;
+
+    private const string LeaveFullScreen = $"window.wiiuPreviewLeave && window.wiiuPreviewLeave(); document.querySelectorAll('.whole-screen').forEach(b => b.classList.remove('whole-screen')); try {{ window.{FullBinding}(''); }} catch (e) {{ }} 0";
+
     // What a media player asks for is answered in parts.
     private const int MostPart = 1 << 20;
 
@@ -98,12 +131,13 @@ internal sealed partial class BookView : Control
     private volatile string folder = "";
     private volatile IReadOnlyDictionary<string, string> types = new Dictionary<string, string>();
     private readonly ConcurrentDictionary<string, Lazy<Task<Web.Got?>>> outside = [];
-    private bool touching, casting, disposed, loaded;
+    private bool touching, casting, disposed, loaded, full;
     private volatile bool internet;
     private string language = "USA_en";
     private string? environment;
     private Task pretending = Task.CompletedTask;
     private int turn;
+    private long fitted;
     private string? main;
     private Size view = new(Epub.PageWidth, Epub.PageHeight);
 
@@ -230,6 +264,8 @@ internal sealed partial class BookView : Control
                 await made.AskAsync("Page.addScriptToEvaluateOnNewDocument", new JsonObject { ["source"] = Symbols });
                 await made.AskAsync("Page.addScriptToEvaluateOnNewDocument", new JsonObject { ["source"] = Frames });
                 await made.AskAsync("Runtime.enable");
+                await made.AskAsync("Runtime.addBinding", new JsonObject { ["name"] = FullBinding });
+                await made.AskAsync("Page.addScriptToEvaluateOnNewDocument", new JsonObject { ["source"] = FullScreen });
                 environment = null;
                 await (pretending = PretendAsync(made, Task.CompletedTask));
             }
@@ -302,6 +338,7 @@ internal sealed partial class BookView : Control
     private void Fit()
     {
         if (browser is null || Width < 20 || Height < 20) return;
+        fitted = Environment.TickCount64;
         view = new Size(Epub.PageWidth, Math.Max(Epub.PageHeight, (int)(Height / Scaling)));
         browser.Tell("Emulation.setDeviceMetricsOverride", new JsonObject { ["width"] = view.Width, ["height"] = view.Height, ["deviceScaleFactor"] = 1, ["mobile"] = false });
         if (casting) browser.Tell("Page.stopScreencast");
@@ -327,12 +364,34 @@ internal sealed partial class BookView : Control
             case "Runtime.exceptionThrown":
                 if (Problem(data) is { } problem) Later(() => Failed?.Invoke(problem));
                 break;
+            case "Runtime.bindingCalled":
+                if (data.GetProperty("name").GetString() != FullBinding) return;
+                var whole = data.GetProperty("payload").GetString() == "1";
+                Later(() =>
+                {
+                    if (full == whole) return;
+                    full = whole;
+                    Invalidate();
+                    // Going in and out of full screen forgets the page's size, and the pictures come small.
+                    sizing.Stop();
+                    sizing.Start();
+                });
+                break;
             case "Page.javascriptDialogOpening":
                 from.Tell("Page.handleJavaScriptDialog", new JsonObject { ["accept"] = true });
                 break;
             case "Page.frameNavigated":
                 var page = data.GetProperty("frame");
-                if (!page.TryGetProperty("parentId", out _)) main = page.GetProperty("id").GetString();
+                if (!page.TryGetProperty("parentId", out _))
+                {
+                    main = page.GetProperty("id").GetString();
+                    Later(() =>
+                    {
+                        if (!full) return;
+                        full = false;
+                        Invalidate();
+                    });
+                }
                 if (page.TryGetProperty("parentId", out _) || page.GetProperty("url").GetString() is not { } url || !url.StartsWith(Host, StringComparison.Ordinal)) return;
                 var path = Uri.UnescapeDataString(url[Host.Length..].Split('?', '#')[0]);
                 Later(() => Went(path));
@@ -364,6 +423,13 @@ internal sealed partial class BookView : Control
             picture?.Dispose();
             picture = frame;
             Invalidate();
+            // The browser forgets the size it was given now and then, such as when a video starts or ends, and its
+            // pictures come small: it's given it again, as when the window is resized. Not again and again, though.
+            if ((frame.Width < view.Width * 0.95 || frame.Height < view.Height * 0.95) && Environment.TickCount64 - fitted > 1000)
+            {
+                sizing.Stop();
+                sizing.Start();
+            }
         }, frame.Dispose);
     }
 
@@ -534,6 +600,31 @@ internal sealed partial class BookView : Control
         e.Graphics.InterpolationMode = InterpolationMode.HighQualityBicubic;
         e.Graphics.PixelOffsetMode = PixelOffsetMode.Half;
         e.Graphics.DrawImage(picture, new RectangleF(Left0, 0, picture.Width * Scaling, picture.Height * Scaling));
+        if (!full) return;
+        var hint = new Rectangle(0, Height - 30, Width, 30);
+        using (var shade = new SolidBrush(Color.FromArgb(190, 0, 0, 0))) e.Graphics.FillRectangle(shade, hint);
+        TextRenderer.DrawText(e.Graphics, "Full screen: Esc leaves it, F5 loads the page again", Font, hint, Color.White, TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis | TextFormatFlags.NoPrefix);
+    }
+
+    // Esc and F5 are the preview's, not the window's.
+    protected override bool IsInputKey(Keys keyData) => keyData is Keys.Escape or Keys.F5 || base.IsInputKey(keyData);
+
+    protected override void OnKeyDown(KeyEventArgs e)
+    {
+        base.OnKeyDown(e);
+        if (browser is not { IsClosed: false } open || message != "" || e.Modifiers != Keys.None) return;
+        if (e.KeyCode == Keys.Escape)
+        {
+            open.Tell("Runtime.evaluate", new JsonObject { ["expression"] = LeaveFullScreen });
+            e.Handled = true;
+        }
+        else if (e.KeyCode == Keys.F5 && loaded && shown != "")
+        {
+            // Whatever a page's script has got stuck in.
+            asked.Add(shown);
+            open.Tell("Page.reload", new JsonObject { ["ignoreCache"] = true });
+            e.Handled = true;
+        }
     }
 
     protected override void OnSizeChanged(EventArgs e)

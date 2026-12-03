@@ -76,6 +76,9 @@ public class SdVideoPlayer : MonoBehaviour
     // The decoders are single instance: only the player that opened one closes it, so a second player's Close (or
     // Open, which closes first) doesn't pull them away from the first.
     private bool videoDecoderOpen, audioDecoderOpen;
+    // Play after the video has ended opens the file again (see Play), so the path is kept.
+    private string openedPath;
+    private bool played;
 
     static readonly int UVTexId = Shader.PropertyToID("_UVTex");
     static readonly int ScaleId = Shader.PropertyToID("_Scale");
@@ -139,6 +142,8 @@ public class SdVideoPlayer : MonoBehaviour
             }
 
             IsOpen = true;
+            openedPath = path;
+            played = false;
             return true;
         }
         catch (Exception e)
@@ -149,10 +154,15 @@ public class SdVideoPlayer : MonoBehaviour
         }
     }
 
+    // Plays from the start. After the video has ended it opens the file again: the decoders were told the stream ended,
+    // and the first AAC frame went to SdAudio_Open, so they can't simply run once more. Texture is then a new object.
     public void Play()
     {
         if (!IsOpen || IsPlaying)
             return;
+        if (played && !Open(openedPath))
+            return;
+        played = true;
         stopDecoding = false;
         decodeDone = false;
         decodeError = null;

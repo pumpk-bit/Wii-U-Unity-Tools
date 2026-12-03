@@ -393,6 +393,7 @@ internal sealed class SettingsPage : UserControl
 
         var app = Card("This app", "");
         AddTheme(app);
+        AddRegionWarning(app);
         Add(app, new Item
         {
             Name = "settings", Path = PathBox(), Status = StatusLabel(), Current = () => AppSettings.FilePath,
@@ -506,6 +507,23 @@ internal sealed class SettingsPage : UserControl
         card.Controls.Add(status, 1, row + 1);
         card.SetColumnSpan(status, 2);
         Show();
+    }
+
+    /// <summary>Whether Put in build warns about regions a manual has no language for, which its "Don't show this again" turns off.</summary>
+    private void AddRegionWarning(TableLayoutPanel card)
+    {
+        var row = card.RowCount;
+        card.RowCount += 1;
+        var box = new CheckBox { Text = "Warn when a manual has no language for a region", AutoSize = true, Margin = new Padding(0, 6, 0, 2), Font = new Font("Segoe UI", 9), ForeColor = MainForm.Ink };
+        void Show() => box.Checked = !AppSettings.Load().NoRegionWarning;
+        Show();
+        box.CheckedChanged += (_, _) => { if (box.Checked == AppSettings.Load().NoRegionWarning) Change(s => s.NoRegionWarning = !box.Checked); };
+        // It can be turned off in the manual editor meanwhile.
+        VisibleChanged += (_, _) => { if (Visible) Show(); };
+        tips.SetToolTip(box, "Put in build warns when the manual has no language for Japan, the Americas or Europe:\na console of that region crashes (XHTML manual) or shows error 150-1021 (normal manual) when it opens it.\nThe warning's \"Don't show this again\" turns this off.");
+        card.Controls.Add(Ui.FieldLabel("Manuals"), 0, row);
+        card.Controls.Add(box, 1, row);
+        card.SetColumnSpan(box, 2);
     }
 
     /// <summary>Starts the app again, after the main window has asked about anything unsaved.</summary>

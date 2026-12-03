@@ -2,7 +2,7 @@
 
 Connects the Unity Profiler to a Wii U. The Wii U and the Editor write message IDs in different byte orders, so they can't talk directly. The app sits between them, swaps the IDs and passes everything else through. It leaves out the occasional damaged frame from the Wii U, which would crash the Editor.
 
-Only Unity 2017.1.3p3 (Unity for Wii U 4.0.2) works. 2017.1.2p3's player sends no frames. The page reads the version from the build and warns on **Start** if it's another one.
+It works on a retail Wii U (with Aroma) as well as a development one. Only Unity 2017.1.3p3 (Unity for Wii U 4.0.2) works. 2017.1.2p3's player sends no frames. The page reads the version from the build and warns on **Start** if it's another one.
 
 ## Connecting
 

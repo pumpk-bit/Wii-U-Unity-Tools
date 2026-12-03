@@ -74,7 +74,7 @@ internal sealed partial class ManualEditor
         tools.Controls.Add(Tool("Heading", "Turns the selected lines into headings, or back into text", () => Mark("## ")));
         tools.Controls.Add(Tool("• Bullet", "Turns the selected lines into a bulleted list, or back into text", () => Mark("- ")));
         tools.Controls.Add(Tool("Picture…", "Adds a picture on a line of its own. You can also drop or paste one here", ChoosePicture));
-        video = Tool("Video…", "Adds a video on a line of its own. You can also drop or paste one here", ChooseVideo);
+        video = Tool("Video…", "Adds a video on a line of its own. You can also drop or paste one here.\nWrite full at the end of its line, as in [video: videos/x.mp4 640 full], for a button that shows it on the whole screen", ChooseVideo);
         tools.Controls.Add(video);
         web = Tool("Web link…", "Adds a button that opens a website in the console's browser", ChooseLink);
         tools.Controls.Add(web);

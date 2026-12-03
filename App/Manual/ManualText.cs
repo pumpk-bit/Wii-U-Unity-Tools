@@ -6,8 +6,8 @@ namespace WiiUUnityTools;
 
 internal enum LineKind { Text, Heading, Bullet, Picture, Video, Link, Blank }
 
-/// <summary>One line of a page. A picture's or video's Text is its file, relative to the manual's folder; Width 0 is its own width. A video can also be an address on the internet, a link is one, with its words.</summary>
-internal sealed record ManualLine(LineKind Kind, string Text = "", int Width = 0, string Label = "");
+/// <summary>One line of a page. A picture's or video's Text is its file, relative to the manual's folder; Width 0 is its own width. A video can also be an address on the internet, a link is one, with its words. Full: a video that has a button to show it on the whole screen.</summary>
+internal sealed record ManualLine(LineKind Kind, string Text = "", int Width = 0, string Label = "", bool Full = false);
 
 internal sealed class ManualEntry
 {
@@ -45,7 +45,7 @@ internal sealed class ManualEntry
             else if (ManualText.Picture().Match(text) is { Success: true } picture)
                 lines.Add(new(LineKind.Picture, picture.Groups[1].Value, picture.Groups[2].Success ? int.Parse(picture.Groups[2].Value, CultureInfo.InvariantCulture) : 0));
             else if (ManualText.Video().Match(text) is { Success: true } video)
-                lines.Add(new(LineKind.Video, video.Groups[1].Value, video.Groups[2].Success ? int.Parse(video.Groups[2].Value, CultureInfo.InvariantCulture) : 0));
+                lines.Add(new(LineKind.Video, video.Groups[1].Value, video.Groups[2].Success ? int.Parse(video.Groups[2].Value, CultureInfo.InvariantCulture) : 0, Full: video.Groups[3].Success));
             else if (ManualText.Link().Match(text) is { Success: true } link && WebLink.Address(link.Groups[1].Value) is { } address)
                 lines.Add(new(LineKind.Link, address, 0, link.Groups[2].Value is { Length: > 0 } label ? label : WebLink.Short(address)));
             else lines.Add(Written(text));
@@ -198,7 +198,8 @@ internal sealed partial class ManualText
     [GeneratedRegex(@"^\[img:\s*(\S(?:.*?\S)??)(?:\s+(\d{1,4}))?\s*\]$")]
     public static partial Regex Picture();
 
-    [GeneratedRegex(@"^\[video:\s*(\S(?:.*?\S)??)(?:\s+(\d{1,4}))?\s*\]$")]
+    /// <summary>A video, its width and whether it can be shown on the whole screen: [video: videos/x.mp4 640 full].</summary>
+    [GeneratedRegex(@"^\[video:\s*(\S(?:.*?\S)??)(?:\s+(\d{1,4}))?(?:\s+(full))?\s*\]$")]
     public static partial Regex Video();
 
     /// <summary>A website and the words of its button.</summary>

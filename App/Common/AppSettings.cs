@@ -25,6 +25,8 @@ internal sealed class AppSettings
     public string? Theme { get; set; }
     /// <summary>Whether the first-start window was shown.</summary>
     public bool SetupSeen { get; set; }
+    /// <summary>Whether Put in build no longer warns about regions the manual has no language for.</summary>
+    public bool NoRegionWarning { get; set; }
 
     internal static string FilePath { get; set; } = Path.Combine(
         Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "WiiU-Unity-Tools", "settings.json");

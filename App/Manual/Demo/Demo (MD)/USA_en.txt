@@ -93,9 +93,15 @@ It is a line of its own, and the number is its width:
 
 - [video: videos/1KhzVidTest.mp4 640]
 
+With full at the end, it has a button in its bar that shows it on the whole screen, and a second press puts it back:
+
+[video: videos/1KhzVidTest.mp4 640 full]
+
+- [video: videos/1KhzVidTest.mp4 640 full]
+
 The video file goes in the manual. An address on the internet works too. Videos in other formats are converted, which needs ffmpeg.
 # Page 9: Music
-This manual has music: it plays while the manual is open on the console. “Music…” above plays it here, and changes or removes it.
+A manual can have music that plays while it is open on the console. This demo has none, so it stays silent. “Music…” above adds it, plays it here, and changes or removes it.
 
 It can be made from any sound file. Choose its start, length and volume, and the point it loops back to after the end.
 @ Your Own

@@ -43,7 +43,21 @@ internal sealed class Chromium : IDisposable
     /// <exception cref="InvalidDataException">It can't be started; the message is for the user.</exception>
     public static async Task<Chromium> StartAsync()
     {
-        var tool = Find() ?? throw new InvalidDataException(AppPaths.Now.Browser is { Length: > 0 } chosen ? $"The browser for the preview isn't there any more: {chosen}. Choose it again on the Settings page." : "The preview needs Microsoft Edge or Google Chrome, and neither was found. Choose one on the Settings page.");
+        if (AppPaths.Now.Browser is { Length: > 0 } chosen)
+            return await StartAsync(Find() ?? throw new InvalidDataException($"The browser for the preview isn't there any more: {chosen}. Choose it again on the Settings page."));
+        // Edge can stop starting without a window for a while, such as when it has updated itself while it runs: Chrome
+        // is tried then, if it's there.
+        var installed = AppPaths.InstalledBrowsers().ToArray();
+        if (installed.Length == 0) throw new InvalidDataException("The preview needs Microsoft Edge or Google Chrome, and neither was found. Choose one on the Settings page.");
+        for (var i = 0; ; i++)
+        {
+            try { return await StartAsync(installed[i]); }
+            catch (InvalidDataException) when (i < installed.Length - 1) { }
+        }
+    }
+
+    private static async Task<Chromium> StartAsync(string tool)
+    {
         var profile = new TempFolder();
         var to = new AnonymousPipeServerStream(PipeDirection.Out, HandleInheritability.Inheritable, 1 << 16);
         var from = new AnonymousPipeServerStream(PipeDirection.In, HandleInheritability.Inheritable, 1 << 20);

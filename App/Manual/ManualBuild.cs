@@ -80,10 +80,6 @@ internal static class ManualBuild
         }
     }
 
-    /// <summary>The regions of a build that the manual has no language for.</summary>
-    public static string[] MissingRegions(ManualProject manual, uint regions) =>
-        [.. ManualProject.Regions.Where(r => (regions & r.Flag) != 0 && !manual.AllLanguages.Any(l => l.StartsWith(r.Region, StringComparison.Ordinal))).Select(r => r.Name)];
-
     /// <summary>Takes a Manual.bfma's languages. They must not be in the manual yet.</summary>
     /// <param name="metaFolder">Where the file is, for the videos beside it.</param>
     public static void TakeBfma(ManualProject manual, byte[] data, ICollection<string> notes, string? metaFolder = null)
@@ -148,7 +144,7 @@ internal static class ManualBuild
                 if (ManualText.Video().Match(line.Trim()) is { Success: true } video && !ManualText.IsAddress(video.Groups[1].Value))
                 {
                     var from = Path.Combine(Path.GetDirectoryName(Path.GetFullPath(file))!, video.Groups[1].Value);
-                    if (TakeVideo(from, manual, notes) is { } taken) return $"[video: {taken}{(video.Groups[2].Success ? " " + video.Groups[2].Value : "")}]";
+                    if (TakeVideo(from, manual, notes) is { } taken) return $"[video: {taken}{(video.Groups[2].Success ? " " + video.Groups[2].Value : "")}{(video.Groups[3].Success ? " full" : "")}]";
                     return "";
                 }
                 if (ManualText.Picture().Match(line.Trim()) is not { Success: true } match) return line;

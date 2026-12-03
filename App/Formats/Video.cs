@@ -161,6 +161,20 @@ internal static class Video
                 var sign = add(bar, 'span', 'sign');
                 var line = add(bar, 'div', 'line');
                 var done = add(line, 'div', 'done');
+                // The console shows no controls of its own, so a video that may fill the screen has a button for it.
+                // As in Super Mario Maker's and Paper Mario Color Splash's manuals, the console's browser shows the video
+                // on its own and takes it back itself. Where that can't be done, the video fills the page instead.
+                if (box.getAttribute('data-full')) {
+                    var full = add(bar, 'span', 'full');
+                    line.style.right = '62px';
+                    full.addEventListener('click', function (e) {
+                        e.stopPropagation();
+                        if (box.className === 'video playing' && video.webkitRequestFullscreen) {
+                            try { video.webkitRequestFullscreen(); return; } catch (x) { }
+                        }
+                        box.className = box.className === 'video playing' ? 'video playing whole-screen' : 'video playing';
+                    }, false);
+                }
                 // On the console they're files beside the manual: which of the places has it depends on where the game is.
                 var places = box.getAttribute('data-video').split(' ');
                 var mine = now = { box: box, video: video, bar: bar, timer: 0 };

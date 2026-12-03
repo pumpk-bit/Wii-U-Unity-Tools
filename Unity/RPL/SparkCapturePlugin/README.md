@@ -1,11 +1,11 @@
 # SparkCapturePlugin
 
-Captures a Unity frame for SPARK (the Cafe SDK's GPU debugger) on a CAT-R. Click the GamePad's **left stick (L3)**, and the next frame is written as a `.4mp` file to the PC over PCFS. Open it in SPARK's file view (`system\bin\win64\Spark.exe` in the Cafe SDK) to see every draw call, shader, texture and render target in that frame.
+Captures a Unity frame for SPARK (the Cafe SDK's GPU debugger) on a devkit. Click the GamePad's **left stick (L3)**, and the next frame is written as a `.4mp` file to the PC over PCFS. Open it in SPARK's file view (`system\bin\win64\Spark.exe` in the Cafe SDK) to see every draw call, shader, texture and render target in that frame.
 
 ## Why this works
 
 - Unity for Wii U 4.0.2's **release** libraries, which Development builds link, contain gx2spark and call `GX2DebugCaptureInit` at startup. The master libraries don't, so master builds can't capture.
-- gx2.rpl only accepts the capture library on a CAT-DEV. On a CAT-R it needs a patched gx2.rpl that removes that check. Without it, Unity logs `Capture not supported in production mode`.
+- The console's gx2.rpl has to accept the capture library, as it does on a CAT-DEV. Where it doesn't, Unity logs `Capture not supported in production mode` and nothing is captured.
 - So the only missing piece is something that asks for a capture. This plugin calls `GX2DebugCaptureFrame(path)` on Unity's render thread.
 
 ## Triggering

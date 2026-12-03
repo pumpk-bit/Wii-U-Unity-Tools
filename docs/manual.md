@@ -39,9 +39,10 @@ The editor shows categories and pages on the left, the text in the middle and a 
 | `{A}` | a button symbol |
 | `[img: pictures/x.png 300]` | a picture, with its width |
 | `[video: videos/x.mp4 640]` | a video (XHTML) |
+| `[video: videos/x.mp4 640 full]` | a video with a button to show it on the whole screen (XHTML) |
 | `[link: https://example.com Text]` | a button that opens a website (XHTML) |
 
-The preview is approximate: the console has its own font and an older browser. The XHTML preview runs Edge or Chrome without a window, so scripts and animations work; the mouse acts as a finger. It only loads the manual's own files unless **Internet** is on.
+The preview is approximate: the console has its own font and an older browser. The XHTML preview runs Edge or Chrome without a window, so scripts and animations work; the mouse acts as a finger. It only loads the manual's own files unless **Internet** is on. In the preview, Esc leaves a video's full screen and F5 loads the page again.
 
 ## XHTML extras
 
@@ -54,7 +55,7 @@ The preview is approximate: the console has its own font and an older browser. T
 
 ## Putting it in the build
 
-**Put in build** makes `meta/Manual.bfma`. It asks first when a normal manual is over the 50-page limit, or the file is over 112 MiB (the most Nintendo's Master Editor accepts). The previous manual is kept in `_MetaBackup`. Make a new image afterwards.
+**Put in build** makes `meta/Manual.bfma`. It asks first when a normal manual is over the 50-page limit, or the file is over 112 MiB (the most Nintendo's Master Editor accepts). It also asks when the manual has no language for a region, whatever regions the build is for, since a region-free console runs any game. A console opens the manual of its own region: an XHTML manual without one crashes the console's browser, and a normal one shows error 150-1021. **Add copies** adds a copy of an existing language for each such region. **Don't show this again** turns the warning off; the Settings page turns it back on. Within a region, a missing language is fine: the console picks another one of that region. The previous manual is kept in `_MetaBackup`. Make a new image afterwards.
 
 A normal manual is built from the SDK's default manual, so the Cafe SDK must be found. Pictures, music and videos need ffmpeg.
 

@@ -341,6 +341,7 @@ internal static partial class Epub
             {
                 var (link, poster, size) = video(line);
                 var box = new XElement(Html + "div", new XAttribute("class", "video"), new XAttribute("tabindex", "0"), new XAttribute("data-video", link), new XAttribute("style", $"width: {size.Width}px; height: {size.Height}px;"));
+                if (line.Full) box.Add(new XAttribute("data-full", "true"));
                 if (poster is not null) box.Add(new XElement(Html + "img", new XAttribute("src", poster), new XAttribute("width", size.Width), new XAttribute("height", size.Height), new XAttribute("alt", title)));
                 box.Add(new XElement(Html + "span", new XAttribute("class", "play")));
                 yield return new XElement(Html + "div", new XAttribute("class", "picture"), box);
@@ -430,6 +431,10 @@ internal static partial class Epub
             .controls .sign.pause { width: 20px; border: solid #FFFFFF; border-width: 0 7px; }
             .controls .line { position: absolute; left: 66px; right: 24px; top: 20px; height: 8px; border-radius: 4px; background: rgba(255, 255, 255, 0.35); overflow: hidden; }
             .controls .done { width: 0; height: 8px; background: #FFFFFF; }
+            .controls .full { position: absolute; right: 18px; top: 10px; width: 28px; height: 28px; border: 3px solid #FFFFFF; border-radius: 3px; -webkit-box-sizing: border-box; box-sizing: border-box; }
+            .controls .full:before { content: ""; position: absolute; left: 4px; top: 4px; width: 14px; height: 14px; background: #FFFFFF; }
+            .video.whole-screen { position: fixed; left: 0; top: 0; width: 100% !important; height: 100% !important; max-width: none; z-index: 100; }
+            .video.whole-screen .controls .full:before { left: 7px; top: 7px; width: 8px; height: 8px; }
             .whole { background: #000000; min-height: {{PageHeight - BarHeight}}px; }
             .whole .picture { margin: 0; font-size: 0; }
             svg.button { width: 1.3em; height: 1.3em; margin: 0 1px; vertical-align: -0.3em; fill: currentColor; }

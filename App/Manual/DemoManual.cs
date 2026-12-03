@@ -20,7 +20,7 @@ internal static class DemoManual
     public static readonly (string Name, string About)[] All =
     [
         ("Demo (normal)", "A normal e-manual: the pages the console shows itself"),
-        ("Demo (MD)", "An XHTML manual written as text, like the normal one, with music and videos"),
+        ("Demo (MD)", "An XHTML manual written as text, like the normal one, with videos"),
         ("Demo (HTML)", "An XHTML manual of HTML pages, with a page of touch, buttons and scripts"),
         ("Demo (XHTML)", "An XHTML manual of XHTML pages, with a page of flashcards and tabs"),
     ];

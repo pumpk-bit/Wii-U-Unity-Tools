@@ -10,7 +10,7 @@ The C++ source of the Wii U plugins in `../Assets/Plugins/WiiU`, one folder each
 | CpuStatsPlugin | CPU time per thread and core for this title | `Debug/CpuStats` | `CpuStatsExample` |
 | GpuTimerPlugin | GPU pass timer (GX2 cycle markers, read back without stalling) | `Debug/GpuTimer` | `GpuTimerExample` |
 | OverlayArenaPlugin | 448 MB overlay arena, flight-recorder rings, thread pinning (see `OVERLAY_ARENA.md`) | `Debug/OverlayArena` | `OverlayArenaExample` |
-| SparkCapturePlugin | SPARK frame capture on a CAT-R (Development builds only) | `Debug/SparkCapture` | `SparkCaptureExample` |
+| SparkCapturePlugin | SPARK frame capture on a devkit (Development builds only) | `Debug/SparkCapture` | `SparkCaptureExample` |
 
 The bindings are in `../Assets/WiiU/` and the examples in `../Assets/WiiU/Examples/`. `SdVideoPlayer` also needs the shader in `../Assets/WiiU/Resources/`. `../Assets/WiiU/Editor/` has the build-time `cos.xml` patches: `WiiUSdCardCosPatch` (SD card access) and `WiiUOverlayArenaCosPatch` (overlay arena). Unity packs the WUMAD and install image before these run, so `WiiUOverlayArenaCosPatch` packs them again afterwards with `createMaster.cmd`; that needs `CAFE_ROOT` set for the Editor.
 

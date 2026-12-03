@@ -257,6 +257,65 @@ internal sealed partial class ManualEditor
 
     private readonly CancellationTokenSource closing = new();
 
+    /// <summary>
+    /// The console opens the manual of its own region: without any language of that region, an XHTML manual crashes the
+    /// console's browser and a normal one gives error 150-1021 ("There is no applicable" in the e-Manual app's log). All
+    /// regions are looked at, as a region-free console runs any game. Within a region the console finds another
+    /// language (Paper Mario Color Splash's has no Portuguese for the Americas). Whether to go on, maybe with copies for
+    /// those regions.
+    /// </summary>
+    private bool MissingRegionsAnswered()
+    {
+        if (AppSettings.Load().NoRegionWarning) return true;
+        var missing = ManualProject.Regions.Where(r => !Manual.AllLanguages.Any(l => l.StartsWith(r.Region + "_", StringComparison.Ordinal))).ToArray();
+        if (missing.Length == 0) return true;
+        var copies = missing.Select(r => CopyFor(r.Region, r.Languages)).ToArray();
+        var names = string.Join(", ", missing.Select(r => r.Name));
+        var one = missing.Length == 1;
+        var what = IsXhtml ? "the console's browser crashes" : "the console shows error 150-1021 instead of it";
+        var add = new TaskDialogButton("Add copies");
+        var anyway = new TaskDialogButton("Put in anyway");
+        var never = new TaskDialogVerificationCheckBox("Don't show this again");
+        var answer = TaskDialog.ShowDialog(FindForm() ?? (IWin32Window)this, new TaskDialogPage
+        {
+            Caption = "Wii U Manual",
+            Heading = $"No manual for {names}",
+            Text = $"The manual has no language for {names}. When a console of {(one ? "that region" : "those regions")} opens it, {what}. "
+                + $"This happens even when the build isn't for {(one ? "that region" : "them")}, as on a region-free console.\n\n"
+                + $"Add copies adds {string.Join(", ", copies.Select(c => $"{ManualProject.Describe(c.To)} as a copy of {ManualProject.Describe(c.From)}"))}. You can translate {(one ? "it" : "them")} later.",
+            Icon = TaskDialogIcon.Warning,
+            Buttons = { add, anyway, TaskDialogButton.Cancel },
+            DefaultButton = add,
+            Verification = never,
+        });
+        if (answer != add && answer != anyway) return false;
+        if (never.Checked)
+        {
+            var settings = AppSettings.Load();
+            settings.NoRegionWarning = true;
+            settings.Save();
+        }
+        if (answer == anyway) return true;
+        Flush();
+        var done = false;
+        Try(() =>
+        {
+            foreach (var (from, to) in copies) Manual.CopyLanguage(from, to);
+            done = true;
+        });
+        FillLanguages(null);
+        return done;
+    }
+
+    /// <summary>The language to copy for a region without any, and what it becomes: the same language where the region has it, as English for both the Americas and Europe.</summary>
+    private (string From, string To) CopyFor(string region, string[] languages)
+    {
+        var all = Manual.AllLanguages;
+        var same = all.Where(c => languages.Contains(c[4..])).OrderBy(c => c[4..] == "en" ? 0 : 1).ThenBy(c => c == code ? 0 : 1).FirstOrDefault();
+        if (same is not null) return (same, $"{region}_{same[4..]}");
+        return (code != "" ? code : all[0], $"{region}_{languages[0]}");
+    }
+
     /// <summary>Yes, No, or null for Cancel.</summary>
     private bool? AskTitle(string question) => MessageBox.Show(FindForm() ?? (IWin32Window)this, question, "Wii U Manual", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Warning) switch { DialogResult.Yes => true, DialogResult.No => false, _ => null };
 
@@ -284,8 +343,7 @@ internal sealed partial class ManualEditor
         }
         if (!IsXhtml && Flush() && Manual.AllLanguages.Select(c => (Code: c, Text: Manual.ReadText(c))).FirstOrDefault(l => l.Text.Pages.Count() > LayoutManual.MostTitles || l.Text.Categories.Count(c => c.Pages.Count > 0) > LayoutManual.MostTitles) is { Code: { } much } over
             && !page.Confirm($"{LayoutManual.LanguageName(much)} has {over.Text.Pages.Count()} pages in {over.Text.Categories.Count(c => c.Pages.Count > 0)} categories. The console's e-Manual app has room for the titles of {LayoutManual.MostTitles} pages and as many categories, and stops with an error at the next one.\n\nPut it in the build anyway?")) return;
-        var missing = ManualBuild.MissingRegions(Manual, ManualPage.RegionOf(build));
-        if (missing.Length > 0 && !page.Confirm($"The build is for {string.Join(", ", missing)} too, but the manual has no language for it.\n\nPut it in the build anyway?")) return;
+        if (!MissingRegionsAnswered()) return;
         // The title ID can have been changed just now.
         id = ManualPage.TitleIdOf(build);
         using var videos = IsXhtml && id != "" ? new MetaVideos(id) : null;
