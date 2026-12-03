@@ -26,7 +26,7 @@ The game's icon on the Wii U Menu, `meta/iconTex.tga` (128 × 128). The page say
 
 ## Boot Logo and Boot Movie
 
-Both are shown at the top of the GamePad while the title starts. The Boot Logo page works like the Icon page; the Boot Movie page plays the current and the new movie (click one to play or pause it, or its bar to seek).
+While the title starts, the logo is shown at the top of the GamePad and the movie plays on the TV. The Boot Logo page works like the Icon page; the Boot Movie page plays the current and the new movie (click one to play or pause it, or its bar to seek).
 
 - **Boot Logo** (`meta/bootLogoTex.tga`): made into a 170 × 42, 32-bit uncompressed TGA.
 - **Boot Movie** (`meta/bootMovie.h264`): set the start and length (5 s by default). It's made into a 256 × 128, 29.97 fps H.264 movie under 78,000 bytes, so longer movies look rougher.

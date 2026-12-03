@@ -3,7 +3,7 @@ using System.Globalization;
 namespace WiiUUnityTools;
 
 /// <summary>
-/// Shows and plays the build's boot movie, which the Wii U Menu plays at the top of the GamePad while the game starts,
+/// Shows and plays the build's boot movie, which the Wii U Menu plays on the TV while the game starts,
 /// and makes a new one from any video, within what the Wii U Menu takes (see <see cref="BootMovie"/>).
 /// </summary>
 internal sealed class BootMoviePage : UserControl
@@ -58,7 +58,7 @@ internal sealed class BootMoviePage : UserControl
         tips.SetToolTip(currentSave, "Saves the build's bootMovie.h264 to a file of your choice");
         tips.SetToolTip(newSave, "Saves the converted movie as an .h264 file, without putting it in the build");
         tips.SetToolTip(put, $"Writes the new movie to the build's bootMovie.h264 (in meta); the old one is kept in {BuildFiles.MetaBackupFolder}. Make a new image to see it on the console.");
-        tips.SetToolTip(currentPlayer, "Click to play or pause. The Wii U Menu shows it at the top of the GamePad while the game starts; the boot sound plays with it.");
+        tips.SetToolTip(currentPlayer, "Click to play or pause. The Wii U Menu shows it on the TV while the game starts; the boot sound plays with it.");
         tips.SetToolTip(newPlayer, $"Click to choose a video, or drop one here. It is made {BootMovie.Width} × {BootMovie.Height} at 29.97 frames a second, without sound.");
         BuildLayout();
         SetUsable();

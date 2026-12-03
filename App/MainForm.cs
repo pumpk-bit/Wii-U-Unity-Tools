@@ -197,7 +197,7 @@ internal sealed class MainForm : Form
             () => new BootSoundPage(game, build)),
         new("Boot Logo", "The logo at the top of the GamePad while the game starts (bootLogoTex.tga)", "The logo at the top of the GamePad while the title starts.",
             () => new IconPage(game, build, PictureKind.BootLogo)),
-        new("Boot Movie", "The short movie at the top of the GamePad while the game starts (bootMovie.h264)", "The movie at the top of the GamePad while the title starts.",
+        new("Boot Movie", "The short movie on the TV while the game starts (bootMovie.h264)", "The movie on the TV while the title starts.",
             () => new BootMoviePage(game, build)),
         new("Wii U Manual", "The e-manual that the HOME Menu opens: make, import and edit it", "The e-manual of the HOME Menu.",
             () => new ManualPage(game, build, () => making is not { Busy: true }, BuildChanged)),

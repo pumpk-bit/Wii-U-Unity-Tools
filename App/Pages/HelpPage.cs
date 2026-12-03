@@ -75,7 +75,7 @@ internal sealed class HelpPage : UserControl
             - It works as the Icon page: choose or drop a picture, drag it, zoom with the wheel, and choose how it fits.
             """),
         new("Boot Movie", "Boot Movie", """
-            The movie the Wii U Menu plays at the top of the GamePad while the title starts. The SDK doesn't document its limits; these are the ones known to matter:
+            The movie the Wii U Menu plays on the TV while the title starts. The SDK doesn't document its limits; these are the ones known to matter:
             - It must be 256 × 128 and at most 80,696 bytes (the size of the SDK's own movie). A larger file gives error 157-9999; a larger picture size crashes the Wii U Menu.
             - The game only starts when the movie is over, so keep it short. Movies up to 60 seconds work, but longer ones look rougher, as they must fit in the same number of bytes.
             - Choose or drop a video and set the start and length; ffmpeg converts it to fit. Click a movie to play or pause it, or its bar to go there.

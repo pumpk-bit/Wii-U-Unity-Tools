@@ -21,7 +21,7 @@ internal sealed record MovieInfo(int Width, int Height, int Frames, double Rate,
 }
 
 /// <summary>
-/// The boot movie and logo the Wii U Menu shows while the game starts, at the top of the GamePad. The SDK doesn't document
+/// The boot movie (on the TV) and logo (at the top of the GamePad) the Wii U Menu shows while the game starts. The SDK doesn't document
 /// the limits: the Wii U Menu reads each into a buffer as large as the SDK's own file, so a larger one gives error 157-9999;
 /// a movie of another size than the SDK's, or an RLE-compressed logo, crashes the Wii U Menu. It waits for the movie to end.
 /// </summary>
