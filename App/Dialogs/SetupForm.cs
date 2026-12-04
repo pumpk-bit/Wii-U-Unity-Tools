@@ -16,6 +16,7 @@ internal sealed class SetupForm : Form
     {
         Text = "Welcome to WiiU-Unity-Tools";
         StartPosition = FormStartPosition.CenterScreen;
+        Icon = AppLogo.Icon;
         FormBorderStyle = FormBorderStyle.FixedDialog;
         MaximizeBox = false;
         BackColor = MainForm.Canvas;

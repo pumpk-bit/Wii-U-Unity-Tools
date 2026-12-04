@@ -469,6 +469,7 @@ internal sealed class NewManualDialog : Form
         ForeColor = MainForm.Ink;
         FormBorderStyle = FormBorderStyle.FixedDialog;
         StartPosition = FormStartPosition.CenterParent;
+        Icon = AppLogo.Icon;
         MaximizeBox = MinimizeBox = ShowInTaskbar = false;
         AutoSize = true;
         AutoSizeMode = AutoSizeMode.GrowAndShrink;

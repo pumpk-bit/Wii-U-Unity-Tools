@@ -8,6 +8,7 @@ internal sealed class StartForm : Form
     {
         Text = change ? "Change build" : "WiiU-Unity-Tools";
         StartPosition = change ? FormStartPosition.CenterParent : FormStartPosition.CenterScreen;
+        Icon = AppLogo.Icon;
         MinimumSize = new Size(760, 560);
         Size = new Size(1000, 660);
         ShowInTaskbar = !change;

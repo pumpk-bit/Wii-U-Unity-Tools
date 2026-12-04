@@ -9,6 +9,7 @@ internal sealed class KeyForm : Form
         FormBorderStyle = FormBorderStyle.FixedDialog;
         MaximizeBox = MinimizeBox = ShowInTaskbar = false;
         StartPosition = FormStartPosition.CenterParent;
+        Icon = AppLogo.Icon;
         BackColor = MainForm.Canvas;
         Font = new Font("Segoe UI", 9.5f);
         ClientSize = new Size(560, 190);

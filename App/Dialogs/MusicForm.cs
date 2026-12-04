@@ -52,6 +52,7 @@ internal sealed class MusicForm : Form
         BackColor = MainForm.Canvas;
         ForeColor = MainForm.Ink;
         StartPosition = FormStartPosition.CenterParent;
+        Icon = AppLogo.Icon;
         ClientSize = new Size(820, 540);
         MinimumSize = new Size(700, 480);
         MaximizeBox = MinimizeBox = ShowInTaskbar = false;

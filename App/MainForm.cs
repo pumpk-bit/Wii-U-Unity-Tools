@@ -31,6 +31,7 @@ internal sealed class MainForm : Form
         this.game = game;
         this.build = build;
         StartPosition = FormStartPosition.CenterScreen;
+        Icon = AppLogo.Icon;
         MinimumSize = new Size(980, 660);
         Size = new Size(1180, 780);
         BackColor = Canvas;
@@ -78,9 +79,11 @@ internal sealed class MainForm : Form
     {
         var sidebar = new Panel { Dock = DockStyle.Fill, BackColor = Surface, Padding = new Padding(16, 22, 16, 14) };
         var brand = new Panel { Dock = DockStyle.Top, Height = 52 };
-        var mark = new Label { Text = "U", TextAlign = ContentAlignment.MiddleCenter, Size = new Size(38, 38), Location = new Point(2, 1), BackColor = Blue, ForeColor = Color.White, Font = new Font("Segoe UI Semibold", 17, FontStyle.Bold) };
-        var name = new Label { Text = "WiiU-Unity-Tools", AutoSize = true, Location = new Point(45, 1), ForeColor = Ink, Font = new Font("Segoe UI Semibold", 10.5f, FontStyle.Bold) };
-        var version = new Label { Text = "WII U BUILD TOOLS", AutoSize = true, Location = new Point(46, 24), ForeColor = Muted, Font = new Font("Segoe UI", 7.5f, FontStyle.Bold) };
+        var markSize = new Size(46, 36);
+        var mark = new PictureBox { Size = markSize, Location = new Point(0, 2), Image = AppLogo.Picture(markSize) };
+        mark.Disposed += (_, _) => mark.Image?.Dispose();
+        var name = new Label { Text = "WiiU-Unity-Tools", AutoSize = true, Location = new Point(53, 1), ForeColor = Ink, Font = new Font("Segoe UI Semibold", 10.5f, FontStyle.Bold) };
+        var version = new Label { Text = "WII U BUILD TOOLS", AutoSize = true, Location = new Point(54, 24), ForeColor = Muted, Font = new Font("Segoe UI", 7.5f, FontStyle.Bold) };
         brand.Controls.AddRange([mark, name, version]);
 
         var nav = new FlowLayoutPanel { Dock = DockStyle.Fill, FlowDirection = FlowDirection.TopDown, WrapContents = false, AutoScroll = true };
